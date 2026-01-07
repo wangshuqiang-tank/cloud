@@ -1,0 +1,13 @@
+server:
+  port: 3003
+spring:
+  application:
+    name: cloud-ouath
+  profiles:
+    active: dev
+
+logging:
+  file:
+    name: /var/log/sample-boot-application.log
+  pattern:
+    file: "%clr(%d{yyyy-MM-ddHH:mm:ss.sss}){faint} %clr(%5p) %clr(${PlD}){magenta} %clr(---){faint} %cr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx"

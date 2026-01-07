@@ -1,0 +1,26 @@
+server:
+  port: 3001
+spring:
+  application:
+    name: cloud-data
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      server-addr: cloud.api.com:8848
+      discovery:
+        namespace: ea139827-7909-48f2-8252-ca833ae791b4
+        group: dev
+      config:
+        server-addr: cloud.api.com:8848
+        group: dev
+        file-extension: yaml
+        namespace: ea139827-7909-48f2-8252-ca833ae791b4
+
+logging:
+  file:
+    name: /var/log/sample-boot-application.log
+  pattern:
+    file: "%clr(%d{yyyy-MM-ddHH:mm:ss.sss}){faint} %clr(%5p) %clr(${PID}){magenta} %clr(---){faint} %cr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx"
+  level:
+    com.wsq.data.feign.DataProductionFeignService: debug

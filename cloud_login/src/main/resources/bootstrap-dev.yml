@@ -1,0 +1,43 @@
+#springboot压缩算法
+server:
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/xml,text/plain
+    excluded-user-agents: gozilla,traviata
+    min-response-size: 512
+spring:
+  cloud:
+    nacos:
+      server-addr: cloud.api.com:8848
+      discovery:
+        namespace: ea139827-7909-48f2-8252-ca833ae791b4
+        group: dev
+      config:
+        server-addr: cloud.api.com:8848
+        group: dev
+        file-extension: yaml
+        namespace: ea139827-7909-48f2-8252-ca833ae791b4
+
+feign:
+  compression:
+    response:
+      enabled: true
+    request:
+      enabled: true
+      #配置压缩的类型
+      mime-types: text/xml,application/xml,application/json
+      min-request-size: 2048
+  client:
+    config:
+      default: #default 全局配置
+        logger-level: FULL #日志级别，BASIC就是最基本的请求和响应信息
+      cloud-production:
+        connect-timeout: 5000
+        read-timeout: 5000
+  sentinel:
+    enabled: true
+
+  httpclient:
+    enabled: true #支持httpClient的开关
+    max-connections: 200 #最大连接数
+    max-connections-per-route: 50 #单个路径的最大连接数

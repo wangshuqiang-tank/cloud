@@ -1,0 +1,138 @@
+##springboot压缩算法
+#server:
+#  compression:
+#    enabled: true
+#    mime-types: application/json,application/xml,text/xml,text/plain
+#    excluded-user-agents: gozilla,traviata
+#    min-response-size: 512
+#
+#
+#spring:
+#  cloud:
+#    sentinel:
+#      transport:
+#        dashboard: http://cloud.api.com:8858
+#    gateway:
+#      globalcors:
+#        add-to-simple-url-handler-mapping: true # 解决options请求被拦截的问题
+#        cors-configurations:
+#          '[/**]':
+#            allowed-origins: '*'
+#            allowed-headers: '*'
+#            allowed-origin-patterns: '*'
+#            allowed-methods:  '*'
+#
+#      routes:
+#        - id: test-route
+#          uri: https://www.baidu.com
+#          predicates:
+#            - Query=url,baidu
+#
+#        - id: qq-route
+#          uri: https://www.qq.com
+#          predicates:
+#            - Query=url,qq
+#
+#        - id: admin-route
+#          uri: lb://cloud-admin
+#          predicates:
+#            - Path=/api/admin/**,hello
+#          filters:
+#            - RewritePath=/api/admin/(?<segment>),/$\{segment}
+#
+#        - id: data-route
+#          uri: lb://cloud-data
+#          predicates:
+#            - Path=/api/data/**
+#          filters:
+#            - RewritePath=/api/data/(?<segment>),/$\{segment}
+#            # - StripPrefix=2
+#
+#        - id: party-route
+#          uri: lb://cloud-gateway
+#          predicates:
+#            - Path=/api/gateway/**,hello
+#          filters:
+#            - RewritePath=/api/gateway/(?<segment>),/$\{segment}
+#
+#        - id: login-route
+#          uri: lb://cloud-login
+#          predicates:
+#            - Path=/api/login/**
+#          filters:
+#            - RewritePath=/api/login/(?<segment>),/$\{segment}
+#            # - AddResponseHeader=X-Response-Abc,123
+#
+#        - id: ouath-route
+#          uri: lb://cloud-ouath
+#          predicates:
+#            - Path=/api/ouath/**,hello
+#          filters:
+#            - RewritePath=/api/ouath/(?<segment>),/$\{segment}
+#
+#        - id: party-route
+#          uri: lb://cloud-party
+#          predicates:
+#            - Path=/api/party/**,hello
+#          filters:
+#            - RewritePath=/api/party/(?<segment>),/$\{segment}
+#
+#        - id: production-route
+#          uri: lb://cloud-production
+#          predicates:
+#            - Path=/api/production/**
+#          filters:
+#            - RewritePath=/api/production/(?<segment>),/$\{segment}
+#
+#
+#  boot:
+#    admin:
+#      client:
+#        url: http://localhost:3000
+#        instance:
+#          prefer-ip: true
+#  sleuth:
+#    web:
+#      client:
+#        #        开启采集链路
+#        enabled: true
+#    sampler:
+#      #      默认采集是0.1（百分之10），生产环境采用默认，测试环境改为1.0
+#      probability: 1.0
+#    #      zipkin服务所在地址
+#  zipkin:
+#    base-url: http://cloud.api.com:9411
+#    discovery-client-enabled: false #让nacos把他当成一个url，而不要当作服务
+#
+#management:
+#  endpoint:
+#    health:
+#      show-details: always
+#  endpoints:
+#    web:
+#      exposure:
+#        include: ["*"]
+#
+#feign:
+#  compression:
+#    response:
+#      enabled: true
+#    request:
+#      enabled: true
+#      #配置压缩的类型
+#      mime-types: text/xml,application/xml,application/json
+#      min-request-size: 2048
+#  client:
+#    config:
+#      default: #default 全局配置
+#        logger-level: FULL #日志级别，BASIC就是最基本的请求和响应信息
+#      cloud-production:
+#        connect-timeout: 5000
+#        read-timeout: 5000
+#  sentinel:
+#    enabled: true
+#
+#  httpclient:
+#    enabled: true #支持httpClient的开关
+#    max-connections: 200 #最大连接数
+#    max-connections-per-route: 50 #单个路径的最大连接数

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="cloud_admin" />
+        <module name="cloud_common" />
+        <module name="cloud_ouath" />
+        <module name="cloud_gateway" />
+        <module name="cloud_production" />
+        <module name="cloud_party" />
+        <module name="cloud_data" />
+        <module name="cloud_login" />
+      </profile>
+    </annotationProcessing>
+  </component>
+</project>
